@@ -9,9 +9,14 @@ It allows the administrator of IT to monitor the power and thermal behaviors of 
 
 The main features of Intel Node Manager can be described as following.
 
-* Monitor power/temperature.
+1. * Monitor power/temperature.
+
 •	Collect the power/thermal information via IPMI command. It also can collect data of each subsystem, such as CPU, Memory or I/O.
-* Make policy based on power/thermal.
+
+2. * Make policy based on power/thermal.
+
 •	Pre-defined policy can be made based on power/thermal data.
+
 •	We can set power budget for the server, if power exceeds the threshold, frequency of CPU will decrease to bring power consumption down. (It is also called "Power Capping").
+
 •	Policy also can be made for the power/thermal emergency, if the data exceed threshold, the pre-defined operation will executed, such as shut down server or decrease CPU frequency or send alert, etc.
