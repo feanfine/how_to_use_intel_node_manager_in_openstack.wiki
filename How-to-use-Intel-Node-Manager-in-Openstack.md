@@ -27,6 +27,9 @@ One of reasonable usage of Node Manager in Openstack is for Nova, nova-scheduler
 For now, nova collects some information for scheduler, CPU/Memory. But that may be not enough. Power/temperature also is used to describe the status of a compute node. 
 Filter/Weight can be made according to the power/temperature information. For example, if user set the power budget for the certain server, a filter can be created and the high power consumption node can be remove from the list; the same method can be used to create the weight, the lower power consumption, the higher weight.
 
-To enable above described usage, we can add node manager monitors in nova-compute. We call IPMI command locally to get power and temperature. (Patches link)
+To enable above described usage, we can add node manager monitors in nova-compute. We call IPMI command locally to get power and temperature. 
+[Add node manager to read power/temperature of compute node](https://review.openstack.org/#/c/65631/)
+[Added temperature monitor for compute node](https://review.openstack.org/#/c/64403/)
+[Added power monitor for compute node](https://review.openstack.org/#/c/64404/)
 
 Another usage is for ceilometer. Power/temperature status of servers or whole data center can be finding out in ceilometer. (More details is needed)
