@@ -1,0 +1,1 @@
+Welcome to the how_to_use_intel_node_manager_in_openstack wiki!
