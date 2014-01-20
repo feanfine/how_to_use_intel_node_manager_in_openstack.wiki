@@ -24,8 +24,9 @@ The main features of Intel Node Manager can be described as following.
 **# How to use Node Manager in Openstack**
 
 One of reasonable usage of Node Manager in Openstack is for Nova, nova-scheduler.
-For now, nova collects some information for scheduler, CPU/Memory. But that may be not enough. Power/temperature also is used to describe the status of a compute node. 
-Filter/Weight can be made according to the power/temperature information. For example, if user set the power budget for the certain server, a filter can be created and the high power consumption node can be remove from the list; the same method can be used to create the weight, the lower power consumption, the higher weight.
+For now, nova collects some information for scheduler, CPU/Memory. But that may be not enough. Power/temperature can also be used to describe the status of a compute node and Filter/Weight can be made according to the power/temperature information. 
+
+For example, if user set the power budget for the certain server, a filter can be created and the high power consumption node can be remove from the list; the same method can be used to create the weight, the lower power consumption, the higher weight.
 
 To enable above described usage, we can add node manager monitors in nova-compute. We call IPMI command locally to get power and temperature. Here are the patches.
 
