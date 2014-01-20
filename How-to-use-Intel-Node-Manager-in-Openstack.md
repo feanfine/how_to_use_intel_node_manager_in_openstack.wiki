@@ -1,7 +1,7 @@
 This Wiki is used to show how we can use Intel Node Manager in Openstack.
 First, it will give a brief introduction to Intel Node Manager; then it will describe how we can leverage these features in Openstack.
 
-**### Introduction of Node Manager**
+### Introduction of Node Manager
 
 Intel Node Manager is a server management technology that allows management software to accurately monitor and control the platform’s power and thermal behaviors through industry defined standards: [Intelligent Platform Management Interface(IPMI)](http://www.intel.com/content/www/us/en/servers/ipmi/ipmi-home.html) and [Datacenter Manageability Interface (DCMI)](http://www.intel.com/content/www/us/en/data-center/dcmi/data-center-manageability-interface.html).
 
