@@ -13,7 +13,7 @@ The main features of Intel Node Manager can be described as following.
 
 •	Collect the power/thermal information via IPMI command. It also can collect data of each subsystem, such as CPU, Memory or I/O.
 
-2) **Make policy based on power/thermal.**
+2) **Make policy based on power/thermal.(It is not be implemented in Openstack. Cloud providers can use the 3rd party software or Intel software to do policy stuffs)**
 
 •	Pre-defined policy can be made based on power/thermal data.
 
