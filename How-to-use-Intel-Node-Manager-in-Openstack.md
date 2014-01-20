@@ -21,7 +21,7 @@ The main features of Intel Node Manager can be described as following.
 
 •	Policy also can be made for the power/thermal emergency, if the data exceed threshold, the pre-defined operation will executed, such as shut down server or decrease CPU frequency or send alert, etc.
 
-### How to use Node Manager in Openstack
+# How to use Node Manager in Openstack
 
 # Nova
 One of reasonable usage of Node Manager in Openstack is for Nova, nova-scheduler.
