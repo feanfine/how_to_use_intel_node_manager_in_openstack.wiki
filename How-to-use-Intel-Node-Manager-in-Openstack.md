@@ -1,7 +1,7 @@
 This Wiki is used to show how we can use Intel Node Manager in Openstack.
 First, it will give a brief introduction to Intel Node Manager; then it will describe how we can leverage these features in Openstack.
 
-### **# Introduction of Node Manager**
+**### Introduction of Node Manager**
 
 Intel Node Manager is a server management technology that allows management software to accurately monitor and control the platform’s power and thermal behaviors through industry defined standards: [Intelligent Platform Management Interface(IPMI)](http://www.intel.com/content/www/us/en/servers/ipmi/ipmi-home.html) and [Datacenter Manageability Interface (DCMI)](http://www.intel.com/content/www/us/en/data-center/dcmi/data-center-manageability-interface.html).
 
@@ -21,9 +21,9 @@ The main features of Intel Node Manager can be described as following.
 
 •	Policy also can be made for the power/thermal emergency, if the data exceed threshold, the pre-defined operation will executed, such as shut down server or decrease CPU frequency or send alert, etc.
 
-### **# How to use Node Manager in Openstack**
+**### How to use Node Manager in Openstack**
 
-## Nova
+**# Nova**
 One of reasonable usage of Node Manager in Openstack is for Nova, nova-scheduler.
 For now, nova collects some information for scheduler, CPU/Memory. But that may be not enough. Power/temperature can also be used to describe the status of a compute node and Filter/Weight can be made according to the power/temperature information. 
 
@@ -43,5 +43,5 @@ To enable above described usage, we can add node manager monitors in nova-comput
 
 [Added power monitor for compute node](https://review.openstack.org/#/c/64404/)
 
-## ceilometer
+**# ceilometer**
 Another usage is for ceilometer. Power/temperature status of servers or whole data center can be finding out in ceilometer. (More details is needed)
