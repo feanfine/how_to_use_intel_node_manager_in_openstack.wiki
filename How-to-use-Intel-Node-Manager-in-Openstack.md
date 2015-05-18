@@ -49,3 +49,6 @@ Policy can be made ad load from configure file(Just take an example, other solut
 ## Steps to enable Node Manager
 
 ###Configurations for Ceilometer
+
+1) Install ipmitool on all compute nodes.
+$ sudo yum install ipmitoo
