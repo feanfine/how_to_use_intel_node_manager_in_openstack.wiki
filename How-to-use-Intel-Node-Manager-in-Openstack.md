@@ -8,7 +8,7 @@ Intel Node Manager is a server management technology that allows management soft
 
 It allows the administrator of IT to monitor the power and thermal behaviors of servers and make reasonable operation or policy according to the real-time power/thermal status of data center. Using Intel Node Manager,the power and thermal information of these servers can be used to improve overall data center efficiency and maximize overall data center usage. Data center managers can maximize the rack density with the confidence that rack power budget will not be exceeded. During a power or thermal emergency, Intel Node Manager can automatically limit server power consumption and send alert to administrators via the pre-defined policy.
 
-The main features been used in Intel Node Manager can be described as following.
+The features of Intel Node Manager been used in OpenStack can be described as following.
 
 1) **Monitor power/temperature**
 
