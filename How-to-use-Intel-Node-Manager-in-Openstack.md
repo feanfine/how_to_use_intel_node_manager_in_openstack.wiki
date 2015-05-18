@@ -103,7 +103,9 @@ Briefly speaking, we should integrate the Nova TXT module and include HostPowerF
 
 The following configurations shound be contained in /etc/nova/nova.conf.
     [DEFAULT]
-       scheduler_default_filters=RetryFilter,AvailabilityZoneFilter,RamFilter,ComputeFilter,ComputeCapabilitiesFilter,ImagePropertiesFilter,CoreFilter,HostPowerFilter,HostTemperatireFilter
+    scheduler_default_filters=RetryFilter,AvailabilityZoneFilter,
+    RamFilter,ComputeFilter,ComputeCapabilitiesFilter,ImagePropertiesFilter,
+    CoreFilter,HostPowerFilter,HostTemperatireFilter
 
     host_power_threshold=500
     host_temperature_threshold=100
