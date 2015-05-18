@@ -58,10 +58,34 @@ Policy can be made ad load from configure file(Just take an example, other solut
 
 3. Modification on OpenStack Ceilometer source code.
 
+we found that OpenStack Ceilometer fails to collect power/ thermal data of compute nodes because Ceilometer is not able to get the proper slave and channel addresses for ipmitool to execute raw command. To solve this problem, we redefine the method NodeManager. discover_slave_channel in ceilometer/ipmi/platform/ intel_node_manager.py. The following the source code of the method NodeManager. discover_slave_channel defined by ourselves.
+
+    class NodeManager(object):
+    def discover_slave_channel(self):
+        """Discover target slave address and channel number."""
+        slave_address = '0x2c'
+        channel = '0x06'
+        # String of channel and slave_address
+        self.channel_slave = '-b ' + channel + ' -t ' + slave_address
+
+Note that we just set the addresses of slave and channel to constant values. This is just a temporary solution. 
+
 4. Configuration
 
-5.	(Re)start Ceilometer API and Ceilometer Collector services on controller node.
+One can set the frequency of the Ceilometer service collecting power/ thermal data from compute nodes by chaning the value of meter_source interval in /etc/ceilometer/ pipeline.yaml. For example, we set that value as follow.
+    sources:
+        - name: meter_source
+          interval: 60
+          meters:
+              - "*"
+    …
 
-6.	(Re)start Ceilometer Agent IPMI service on compute nodes.
+In the example above, we set the meter_source interval to be 60 (the default value is 600), so that the power/thermal data is collected every 1 minute.
 
-7.	Check whether the Ceilometer services work as expected via the following command.
+5. (Re)start Ceilometer API and Ceilometer Collector services on controller node.
+
+6. (Re)start Ceilometer Agent IPMI service on compute nodes.
+
+7. Check whether the Ceilometer services work as expected via the following command.
+
+    _$ Ceilometer sample-list_
