@@ -24,7 +24,7 @@ The features of Intel Node Manager been used in OpenStack can be described as fo
 
 ![Power capping](https://wiki.openstack.org/w/images/1/1c/Power_capping.png)
 
-# How to use Node Manager in Openstack
+# How to use PTAS in Openstack
 
 ## Nova
 One of reasonable usage of Node Manager in Openstack is for Nova, nova-scheduler.
