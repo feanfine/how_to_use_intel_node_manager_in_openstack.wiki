@@ -40,11 +40,7 @@ The temperature information can be used for the scheduler in the same manner.
 
 To enable above described usage, we can add node manager monitors in nova-compute. We call IPMI command locally to get power and temperature. Here are the patches.
 
-[Add node manager to read power/temperature of compute node](https://review.openstack.org/#/c/65631/)
-
-[Added temperature monitor for compute node](https://review.openstack.org/#/c/64403/)
-
-[Added power monitor for compute node](https://review.openstack.org/#/c/64404/)
-
 ## ceilometer
 Another usage is for ceilometer. Power/temperature status of servers or whole data center can be finding out in ceilometer. (More details is needed)
+
+Policy can be made ad load from configure file(Just take an example, other solutions can be provide either) and threshold/operations can be set. When the power/temperature exceed the threshold, alert message will be send out and showed in the UI of ceilometer or dashboard. Pre-defined operation will be adopted also.
