@@ -52,4 +52,16 @@ Policy can be made ad load from configure file(Just take an example, other solut
 
 1. Install ipmitool on all compute nodes.
 
-_$ sudo yum install ipmitoo_
+        _$ sudo yum install ipmitoo_
+
+2. Install OpenStack Ceilometer on all the controller & compute nodes.
+
+3. Modification on OpenStack Ceilometer source code.
+
+4. Configuration
+
+5.	(Re)start Ceilometer API and Ceilometer Collector services on controller node.
+
+6.	(Re)start Ceilometer Agent IPMI service on compute nodes.
+
+7.	Check whether the Ceilometer services work as expected via the following command.
