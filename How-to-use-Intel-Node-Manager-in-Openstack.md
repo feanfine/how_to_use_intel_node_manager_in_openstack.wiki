@@ -50,5 +50,6 @@ Policy can be made ad load from configure file(Just take an example, other solut
 
 ###Configurations for Ceilometer
 
-1) Install ipmitool on all compute nodes.
-$ sudo yum install ipmitoo
+1. Install ipmitool on all compute nodes.
+
+_$ sudo yum install ipmitoo_
