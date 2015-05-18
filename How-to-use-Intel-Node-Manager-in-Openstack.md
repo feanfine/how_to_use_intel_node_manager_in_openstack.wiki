@@ -71,7 +71,6 @@ we found that OpenStack Ceilometer fails to collect power/ thermal data of compu
 Note that we just set the addresses of slave and channel to constant values. This is just a temporary solution. 
 
 * Configuration
-
 One can set the frequency of the Ceilometer service collecting power/ thermal data from compute nodes by chaning the value of meter_source interval in /etc/ceilometer/ pipeline.yaml. For example, we set that value as follow.
     sources:
         - name: meter_source
@@ -79,7 +78,6 @@ One can set the frequency of the Ceilometer service collecting power/ thermal da
           meters:
               - "*"
     …
-
 In the example above, we set the meter_source interval to be 60 (the default value is 600), so that the power/thermal data is collected every 1 minute.
 
 * (Re)start Ceilometer API and Ceilometer Collector services on controller node.
