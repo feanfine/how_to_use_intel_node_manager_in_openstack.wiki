@@ -90,3 +90,30 @@ In the example above, we set the meter_source interval to be 60 (the default val
 * Check whether the Ceilometer services work as expected via the following command.
 
     _$ Ceilometer sample-list_
+
+###Configurations for Nova
+
+To enable filters for PTAS, we don’t query power/thermal data via Ceilometer API directly. Since Ceilometer API service would query the database, which costs quite a long time. To achieve high efficiency, we establish a periodic task in Nova TXT service, which would get the latest power/thermal information from Ceilometer API service periodically. The PTAS filters get power/thermal from Nova TXT service.
+
+* Adjustments on source code
+
+Briefly speaking, we should integrate the Nova TXT module and include HostPowerFilter and HostTemperatureFilter into Nova Scheduler module.
+
+* Configurations
+
+The following configurations shound be contained in /etc/nova/nova.conf.
+    [DEFAULT]
+       scheduler_default_filters=RetryFilter,AvailabilityZoneFilter,RamFilter,ComputeFilter,ComputeCapabilitiesFilter,ImagePropertiesFilter,CoreFilter,HostPowerFilter,HostTemperatireFilter
+
+    host_power_threshold=500
+    host_temperature_threshold=100
+
+    [ceilometer]
+    cafile = /opt/stack/data/ca-bundle.pem
+    url = http://$YOUURL:8777
+    project_domain_id = default
+    admin_tenant_name = $YOUR_ADMIN_TENANT_NAMW
+    user_domain_id = default
+    admin_password = $YOUR_ADMIN_PASSWORD
+    admin_username = nova
+    admin_auth_url = http://$YOUR_AUTH_URL:35357
