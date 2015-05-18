@@ -102,6 +102,7 @@ Briefly speaking, we should integrate the Nova TXT module and include HostPowerF
 * Configurations
 
 The following configurations shound be contained in /etc/nova/nova.conf.
+
     [DEFAULT]
     scheduler_default_filters=RetryFilter,AvailabilityZoneFilter,
     RamFilter,ComputeFilter,ComputeCapabilitiesFilter,ImagePropertiesFilter,
@@ -119,3 +120,5 @@ The following configurations shound be contained in /etc/nova/nova.conf.
     admin_password = $YOUR_ADMIN_PASSWORD
     admin_username = nova
     admin_auth_url = http://$YOUR_AUTH_URL:35357
+
+* (Re)start Nova TXT services on all compute nodes and (re)start nova service on controller node.
