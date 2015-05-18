@@ -50,13 +50,13 @@ Policy can be made ad load from configure file(Just take an example, other solut
 
 ###Configurations for Ceilometer
 
-1. Install ipmitool on all compute nodes.
+*Install ipmitool on all compute nodes.
 
         _$ sudo yum install ipmitoo_
 
-2. Install OpenStack Ceilometer on all the controller & compute nodes.
+*Install OpenStack Ceilometer on all the controller & compute nodes.
 
-3. Modification on OpenStack Ceilometer source code.
+*Modification on OpenStack Ceilometer source code.
 
 we found that OpenStack Ceilometer fails to collect power/ thermal data of compute nodes because Ceilometer is not able to get the proper slave and channel addresses for ipmitool to execute raw command. To solve this problem, we redefine the method NodeManager. discover_slave_channel in ceilometer/ipmi/platform/ intel_node_manager.py. The following the source code of the method NodeManager. discover_slave_channel defined by ourselves.
 
@@ -70,7 +70,7 @@ we found that OpenStack Ceilometer fails to collect power/ thermal data of compu
 
 Note that we just set the addresses of slave and channel to constant values. This is just a temporary solution. 
 
-* 4. Configuration
+*Configuration
 
 One can set the frequency of the Ceilometer service collecting power/ thermal data from compute nodes by chaning the value of meter_source interval in /etc/ceilometer/ pipeline.yaml. For example, we set that value as follow.
     sources:
@@ -82,10 +82,10 @@ One can set the frequency of the Ceilometer service collecting power/ thermal da
 
 In the example above, we set the meter_source interval to be 60 (the default value is 600), so that the power/thermal data is collected every 1 minute.
 
-5. (Re)start Ceilometer API and Ceilometer Collector services on controller node.
+*(Re)start Ceilometer API and Ceilometer Collector services on controller node.
 
-6. (Re)start Ceilometer Agent IPMI service on compute nodes.
+*(Re)start Ceilometer Agent IPMI service on compute nodes.
 
-7. Check whether the Ceilometer services work as expected via the following command.
+*Check whether the Ceilometer services work as expected via the following command.
 
     _$ Ceilometer sample-list_
