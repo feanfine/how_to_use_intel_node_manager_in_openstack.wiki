@@ -1,4 +1,4 @@
-This Wiki is used to show how we can use Intel Node Manager in Openstack.
+This Wiki is used to show how we can use PTAS features in Openstack.
 First, it will give a brief introduction to Intel Node Manager;
 then it will describe how we can leverage these features in Openstack.
 
@@ -46,7 +46,7 @@ Another usage is for ceilometer. Power/temperature status of servers or whole da
 Policy can be made ad load from configure file(Just take an example, other solutions can be provide either) and threshold/operations can be set. When the power/temperature exceed the threshold, alert message will be send out and showed in the UI of ceilometer or dashboard. Pre-defined operation will be adopted also.
 
 
-## Steps to enable Node Manager
+## Steps to enable PTAS
 
 ###Configurations for Ceilometer
 
