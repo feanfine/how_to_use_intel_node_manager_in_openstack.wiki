@@ -22,6 +22,8 @@ The main features been used in Intel Node Manager can be described as following.
 
 •	Policy also can be made for the power/thermal emergency, if the data exceed threshold, the pre-defined operation will executed, such as shut down server or decrease CPU frequency or send alert, etc.
 
+![Power capping](https://wiki.openstack.org/w/images/1/1c/Power_capping.png)
+
 # How to use Node Manager in Openstack
 
 ## Nova
