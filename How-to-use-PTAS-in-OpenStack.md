@@ -45,6 +45,7 @@ Another usage is for Ceilometer. Power/temperature status of servers can be a ce
 
 Policy can be made to add load from settings in a configuration file that specifies thresholds or certain operations. When the power/temperature exceeds the threshold, an alert message will be sent out and displayed in the UI of ceilometer or dashboard. Pre-defined operations will be adopted also.
 
+Note: For now, Ceilometer in OpenStack kilo version supports user defined alarm.
 
 ## Steps to enable PTAS
 
