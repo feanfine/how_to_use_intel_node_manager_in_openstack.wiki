@@ -1,6 +1,6 @@
-This Wiki is used to show how we can use PTAS features in Openstack.
+This Wiki is used to show how we can use PTAS features in OpenStack.
 First, it will give a brief introduction to Intel Node Manager;
-then it will describe how we can leverage these features in Openstack.
+then it will describe how we can leverage these features in OpenStack.
 
 # Introduction of Node Manager
 
@@ -24,10 +24,10 @@ The features of Intel Node Manager been used in OpenStack can be described as fo
 
 ![Power capping](https://wiki.openstack.org/w/images/1/1c/Power_capping.png)
 
-# How to use PTAS in Openstack
+# How to use PTAS in OpenStack
 
 ## Nova
-One of reasonable usage of Node Manager in Openstack is for Nova, nova-scheduler.
+One of reasonable usage of Node Manager in OpenStack is for Nova, nova-scheduler.
 For now, nova collects some information for scheduler, CPU/Memory. But that may be not enough. Power/temperature can also be used to describe the status of a compute node and Filter/Weight can be made according to the power/temperature information. 
 
 For example, when scheduler need to choose one compute node to launch new instance and the power of the nodes are collected as 100Watts, 120Watts and 150Watts. To balance the power consumption of all nodes, a filter can be made to remove the node with highest power; or to save power, remove the lowest node. That depends on users. 
